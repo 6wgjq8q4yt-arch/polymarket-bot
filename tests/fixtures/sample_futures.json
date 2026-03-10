@@ -1,0 +1,32 @@
+{
+  "funding_rate": [
+    {
+      "symbol": "BTCUSDT",
+      "fundingRate": "0.00015",
+      "fundingTime": 1709000000000
+    }
+  ],
+  "open_interest_hist": [
+    {
+      "symbol": "BTCUSDT",
+      "sumOpenInterest": "80000.00",
+      "sumOpenInterestValue": "5440000000.00",
+      "timestamp": 1708996400000
+    },
+    {
+      "symbol": "BTCUSDT",
+      "sumOpenInterest": "85000.00",
+      "sumOpenInterestValue": "5780000000.00",
+      "timestamp": 1709000000000
+    }
+  ],
+  "long_short_ratio": [
+    {
+      "symbol": "BTCUSDT",
+      "longShortRatio": "1.95",
+      "longAccount": "0.661",
+      "shortAccount": "0.339",
+      "timestamp": 1709000000000
+    }
+  ]
+}

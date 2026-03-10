@@ -1,0 +1,50 @@
+[
+  {
+    "id": "0xabc001",
+    "question": "Will BTC exceed $100,000 before March 31, 2026?",
+    "active": true,
+    "closed": false,
+    "volume24hr": 85000,
+    "endDate": "2026-03-31T23:59:00Z",
+    "tokens": [
+      {"token_id": "yes-token-001", "outcome": "Yes"},
+      {"token_id": "no-token-001",  "outcome": "No"}
+    ]
+  },
+  {
+    "id": "0xabc002",
+    "question": "Will Bitcoin price be above $90,000 on March 15, 2026?",
+    "active": true,
+    "closed": false,
+    "volume24hr": 210000,
+    "endDate": "2026-03-15T23:59:00Z",
+    "tokens": [
+      {"token_id": "yes-token-002", "outcome": "Yes"},
+      {"token_id": "no-token-002",  "outcome": "No"}
+    ]
+  },
+  {
+    "id": "0xabc003",
+    "question": "Will ETH flip BTC in 2026?",
+    "active": true,
+    "closed": false,
+    "volume24hr": 50000,
+    "endDate": "2026-12-31T23:59:00Z",
+    "tokens": [
+      {"token_id": "yes-token-003", "outcome": "Yes"},
+      {"token_id": "no-token-003",  "outcome": "No"}
+    ]
+  },
+  {
+    "id": "0xabc004",
+    "question": "Will BTC drop below $50,000 in Q1 2026?",
+    "active": true,
+    "closed": false,
+    "volume24hr": 5000,
+    "endDate": "2026-03-31T23:59:00Z",
+    "tokens": [
+      {"token_id": "yes-token-004", "outcome": "Yes"},
+      {"token_id": "no-token-004",  "outcome": "No"}
+    ]
+  }
+]
