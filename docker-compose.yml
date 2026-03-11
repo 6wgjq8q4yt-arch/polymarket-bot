@@ -1,0 +1,16 @@
+services:
+  bot:
+    build: .
+    image: polymarket-bot:latest
+    container_name: polymarket-bot
+    restart: always
+    env_file:
+      - .env
+    volumes:
+      - ./logs:/app/logs
+      - ./data:/app/data
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "50m"
+        max-file: "5"

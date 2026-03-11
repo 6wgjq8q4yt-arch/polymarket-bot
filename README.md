@@ -277,6 +277,81 @@ pytest -v
 
 ---
 
+## Deployment
+
+### Option A — Docker (recommended)
+
+**1. One-command deploy on a fresh Ubuntu VPS:**
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/<user>/polymarket-bot/main/deploy.sh | \
+  bash -s -- https://github.com/<user>/polymarket-bot.git --env /path/to/.env
+```
+
+Or manually:
+
+```bash
+git clone https://github.com/<user>/polymarket-bot.git /opt/polymarket-bot
+cd /opt/polymarket-bot
+cp .env.example .env   # then fill in credentials
+make deploy
+```
+
+**Useful commands:**
+
+```bash
+make logs       # stream live logs
+make stop       # stop the container
+make restart    # restart without rebuild
+make dry-run    # force DRY_RUN=true regardless of .env
+make test       # run unit tests
+```
+
+**2. Manual Docker:**
+
+```bash
+docker compose up -d --build   # start in background
+docker compose logs -f         # follow logs
+docker compose down            # stop
+```
+
+---
+
+### Option B — systemd (no Docker)
+
+```bash
+# 1. Install dependencies
+pip install -r requirements.txt
+
+# 2. Create a dedicated user
+useradd --system --shell /bin/false botuser
+
+# 3. Copy project files
+cp -r . /opt/polymarket-bot
+cp .env.example /opt/polymarket-bot/.env
+# Edit /opt/polymarket-bot/.env with your credentials
+
+# 4. Install and enable service
+cp polymarket-bot.service /etc/systemd/system/
+systemctl daemon-reload
+systemctl enable --now polymarket-bot
+
+# 5. Follow logs
+journalctl -u polymarket-bot -f
+```
+
+---
+
+### Security checklist before going live
+
+- [ ] `.env` is **never** committed to git (check `git status`)
+- [ ] `DRY_RUN=true` for minimum 48 hours of simulation
+- [ ] `DAILY_LOSS_CAP_USDC` set to a value you can afford to lose
+- [ ] Wallet holds only trading capital + ~2 MATIC for gas
+- [ ] Telegram alerts configured (`TELEGRAM_BOT_TOKEN` + `TELEGRAM_CHAT_ID`)
+
+---
+
 ## Disclaimer
 
 This software is for educational and research purposes. Prediction market trading involves
